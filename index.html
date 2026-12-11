@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch Rename Planner</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header>
+  <h1>Batch Rename Planner</h1>
+  <p class="sub">Plan a rename, preview every change, export a script. Your files are never touched.</p>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>1. Files</h2>
+    <div class="row">
+      <label class="drop" id="drop">
+        <input type="file" id="fileInput" webkitdirectory directory multiple hidden>
+        <span>Drop a folder here, or <strong>choose a folder</strong></span>
+      </label>
+    </div>
+    <p class="hint">Or paste a filename list (one per line):</p>
+    <textarea id="pasteList" rows="5" placeholder="IMG_0001.jpg&#10;IMG_0002.jpg"></textarea>
+    <div class="row">
+      <button id="usePaste" type="button">Use pasted list</button>
+      <button id="clearFiles" type="button" class="ghost">Clear files</button>
+      <span id="fileCount" class="count">0 files</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>2. Rename rule</h2>
+    <div class="grid">
+      <label>Pattern
+        <input id="pattern" type="text" value="{date}-{client}-{seq}" spellcheck="false">
+      </label>
+      <label>Date
+        <input id="date" type="date" value="2024-01-01">
+      </label>
+      <label>Client
+        <input id="client" type="text" value="acme" spellcheck="false">
+      </label>
+      <label>Sequence start
+        <input id="seqStart" type="number" value="1" min="0" step="1">
+      </label>
+      <label>Sequence padding
+        <input id="seqPad" type="number" value="3" min="0" max="10" step="1">
+      </label>
+      <label>Find
+        <input id="find" type="text" value="" spellcheck="false" placeholder="optional">
+      </label>
+      <label>Replace with
+        <input id="replace" type="text" value="" spellcheck="false" placeholder="optional">
+      </label>
+      <label class="check">
+        <input id="keepExt" type="checkbox" checked> Keep original extension
+      </label>
+    </div>
+    <p class="hint">Tokens: <code>{date}</code> <code>{client}</code> <code>{seq}</code> <code>{name}</code> <code>{ext}</code>. Find/replace runs on the original name before tokens are applied.</p>
+  </section>
+
+  <section class="panel">
+    <h2>3. Preview</h2>
+    <div id="warnings" class="warnings" hidden></div>
+    <div class="table-wrap">
+      <table id="preview">
+        <thead>
+          <tr><th>#</th><th>Before</th><th>After</th><th>Status</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>4. Export</h2>
+    <div class="row">
+      <button id="exportSh" type="button">Download shell script</button>
+      <button id="exportPs" type="button">Download PowerShell</button>
+      <button id="exportCsv" type="button">Download CSV</button>
+    </div>
+    <p class="hint">The tool never renames anything. Run the exported script yourself after reviewing it.</p>
+  </section>
+</main>
+
+<script src="assets/logic.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
